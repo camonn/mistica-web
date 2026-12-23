@@ -31,6 +31,8 @@ type Args = {
     closable: boolean;
     variantOutside: Variant;
     variant: 'default' | 'brand';
+    ariaLabel: string;
+    closeButtonLabel: string;
 };
 
 export const Default: StoryComponent<Args> = ({
@@ -42,6 +44,8 @@ export const Default: StoryComponent<Args> = ({
     closable,
     variantOutside,
     variant,
+    ariaLabel,
+    closeButtonLabel,
 }) => {
     const button = actions.includes('button') ? (
         <ButtonPrimary small onPress={() => {}}>
@@ -68,13 +72,14 @@ export const Default: StoryComponent<Args> = ({
                     variant={variant}
                     asset={asset ? <IconBoxLight /> : undefined}
                     onClose={closable ? () => {} : undefined}
+                    closeButtonLabel={closeButtonLabel || undefined}
                     title={title}
                     description={description}
                     small={small}
                     button={button}
                     secondaryButton={secondaryButton}
                     buttonLink={buttonLink}
-                    aria-label="Callout label"
+                    aria-label={ariaLabel || undefined}
                 />
             </Box>
         </ResponsiveLayout>
@@ -92,4 +97,6 @@ Default.args = {
     closable: true,
     variantOutside: 'default',
     variant: 'default',
+    ariaLabel: '',
+    closeButtonLabel: '',
 };

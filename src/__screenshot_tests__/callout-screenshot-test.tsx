@@ -2,19 +2,19 @@ import {openStoryPage, screen} from '../test-utils';
 import {normalizeVariant} from '../theme-variant-context';
 
 test.each`
-    actions              | title           | variant      | variantOutside   | closable | asset    | case
-    ${'button and link'} | ${'Some title'} | ${'default'} | ${'default'}     | ${true}  | ${true}  | ${''}
-    ${'button and link'} | ${'Some title'} | ${'default'} | ${'inverse'}     | ${true}  | ${true}  | ${'over inverse'}
-    ${'button and link'} | ${'Some title'} | ${'default'} | ${'alternative'} | ${true}  | ${true}  | ${'over alternative'}
-    ${'button and link'} | ${'Some title'} | ${'inverse'} | ${'default'}     | ${true}  | ${true}  | ${'inverse'}
-    ${'button and link'} | ${'Some title'} | ${'inverse'} | ${'inverse'}     | ${true}  | ${true}  | ${'inverse over inverse'}
-    ${'button and link'} | ${'Some title'} | ${'inverse'} | ${'alternative'} | ${true}  | ${true}  | ${'inverse over alternative'}
-    ${'button and link'} | ${'Some title'} | ${'default'} | ${'default'}     | ${false} | ${true}  | ${'not closable'}
-    ${'link'}            | ${'Some title'} | ${'default'} | ${'default'}     | ${true}  | ${true}  | ${'with button link'}
-    ${'none'}            | ${'Some title'} | ${'default'} | ${'default'}     | ${true}  | ${true}  | ${'without actions'}
-    ${'none'}            | ${''}           | ${'default'} | ${'default'}     | ${false} | ${false} | ${'only description'}
-    ${'none'}            | ${''}           | ${'default'} | ${'default'}     | ${true}  | ${false} | ${'only description and closable'}
-`('Callout $case', async ({actions, title, variant, variantOutside, closable, asset}) => {
+    actions              | title           | variant      | variantOutside   | closable | asset    | ariaLabel          | case
+    ${'button and link'} | ${'Some title'} | ${'default'} | ${'default'}     | ${true}  | ${true}  | ${''}              | ${''}
+    ${'button and link'} | ${'Some title'} | ${'default'} | ${'inverse'}     | ${true}  | ${true}  | ${''}              | ${'over inverse'}
+    ${'button and link'} | ${'Some title'} | ${'default'} | ${'alternative'} | ${true}  | ${true}  | ${''}              | ${'over alternative'}
+    ${'button and link'} | ${'Some title'} | ${'inverse'} | ${'default'}     | ${true}  | ${true}  | ${''}              | ${'inverse'}
+    ${'button and link'} | ${'Some title'} | ${'inverse'} | ${'inverse'}     | ${true}  | ${true}  | ${''}              | ${'inverse over inverse'}
+    ${'button and link'} | ${'Some title'} | ${'inverse'} | ${'alternative'} | ${true}  | ${true}  | ${''}              | ${'inverse over alternative'}
+    ${'button and link'} | ${'Some title'} | ${'default'} | ${'default'}     | ${false} | ${true}  | ${''}              | ${'not closable'}
+    ${'link'}            | ${'Some title'} | ${'default'} | ${'default'}     | ${true}  | ${true}  | ${''}              | ${'with button link'}
+    ${'none'}            | ${'Some title'} | ${'default'} | ${'default'}     | ${true}  | ${true}  | ${''}              | ${'without actions'}
+    ${'none'}            | ${''}           | ${'default'} | ${'default'}     | ${false} | ${false} | ${'Payment alert'} | ${'only description'}
+    ${'none'}            | ${''}           | ${'default'} | ${'default'}     | ${true}  | ${false} | ${'Payment alert'} | ${'only description and closable'}
+`('Callout $case', async ({actions, title, variant, variantOutside, closable, asset, ariaLabel}) => {
     await openStoryPage({
         id: 'components-callout--default',
         args: {
@@ -24,6 +24,7 @@ test.each`
             variantOutside: normalizeVariant(variantOutside),
             closable,
             asset,
+            ariaLabel,
         },
     });
 
@@ -34,10 +35,10 @@ test.each`
 });
 
 test.each`
-    actions              | title           | closable | asset    | case
-    ${'button and link'} | ${'Some title'} | ${true}  | ${true}  | ${'small'}
-    ${'none'}            | ${''}           | ${false} | ${false} | ${'small only description'}
-`('Callout $case', async ({actions, title, closable, asset}) => {
+    actions              | title           | closable | asset    | ariaLabel          | case
+    ${'button and link'} | ${'Some title'} | ${true}  | ${true}  | ${''}              | ${'small'}
+    ${'none'}            | ${''}           | ${false} | ${false} | ${'Payment alert'} | ${'small only description'}
+`('Callout $case', async ({actions, title, closable, asset, ariaLabel}) => {
     await openStoryPage({
         id: 'components-callout--default',
         args: {
@@ -48,6 +49,7 @@ test.each`
             closable,
             asset,
             small: true,
+            ariaLabel,
         },
     });
 

@@ -23,7 +23,7 @@ test('renders an accesible and closable Callout', async () => {
     const title = within(callout).getByRole('heading', {name: 'some title aria label'});
     expect(title).toBeInTheDocument();
 
-    const closeButton = within(callout).getByRole('button', {name: 'Cerrar'});
+    const closeButton = within(callout).getByRole('button', {name: 'Cerrar información'});
     expect(closeButton).toBeInTheDocument();
 
     await userEvent.click(closeButton);
