@@ -1,15 +1,8 @@
 import * as React from 'react';
-import {
-    ButtonLink,
-    ButtonPrimary,
-    ButtonSecondary,
-    Circle,
-    IconMobileDeviceRegular,
-    IconStarFilled,
-    IconStarRegular,
-    skinVars,
-    ThemeVariant,
-} from '..';
+import {ButtonLink, ButtonPrimary, ButtonSecondary, Circle, skinVars, ThemeVariant} from '..';
+import IconMobileDeviceRegular from '@telefonica/mistica-icons/icon-mobile-device-regular';
+import IconStarFilled from '@telefonica/mistica-icons/icon-star-filled';
+import IconStarRegular from '@telefonica/mistica-icons/icon-star-regular';
 import avatarImg from './images/avatar.jpg';
 import beachVideo from './videos/beach.mp4';
 import beachImg from './images/beach.jpg';
@@ -29,6 +22,7 @@ import type {CardSize, TopActionsArray} from '../card-internal';
  * These are arguments for props that all cards have in common.
  */
 export type CommonCardArgs = {
+    trackEvent?: boolean;
     selected?: boolean;
 
     // container
@@ -196,6 +190,7 @@ export const videoNameToUrl = {
 };
 
 export const defaultCommonCardArgs: CommonCardArgs = {
+    trackEvent: undefined,
     selected: undefined,
     size: 'default',
     variant: '',
@@ -215,7 +210,7 @@ export const defaultCommonCardArgs: CommonCardArgs = {
     subtitleLinesMax: 0,
     description: 'This is a description for the card',
     descriptionLinesMax: 0,
-    ariaLabel: 'Aria label',
+    ariaLabel: '',
     ariaDescription: 'Aria description',
     onClose: true,
     onPress: true,
@@ -234,6 +229,7 @@ export const defaultCommonCardArgs: CommonCardArgs = {
 };
 
 export const commonArgTypes = {
+    trackEvent: {options: [undefined, true, false], control: {type: 'select'}},
     selected: {type: 'boolean', options: [undefined, true, false], control: {type: 'select'}},
     size: {
         options: ['default', 'snap', 'display'],

@@ -49,6 +49,16 @@ export type Colors = {
     backgroundDropZoneNegativeDragover: string;
     backgroundDropZoneMediaHover: string;
     backgroundDropZoneMediaDragover: string;
+    messageBubbleBackgroundOutgoing: string;
+    messageBubbleBackgroundOutgoingBrand: string;
+    messageBubbleBackgroundOutgoingAlternative: string;
+    messageBubbleBackgroundOutgoingNegative: string;
+    messageBubbleBackgroundOutgoingMedia: string;
+    messageBubbleBackgroundIncoming: string;
+    messageBubbleBackgroundIncomingBrand: string;
+    messageBubbleBackgroundIncomingAlternative: string;
+    messageBubbleBackgroundIncomingNegative: string;
+    messageBubbleBackgroundIncomingMedia: string;
     skeletonWave: string;
     borderLow: string;
     border: string;
@@ -63,6 +73,7 @@ export type Colors = {
     buttonDangerBackground: string;
     buttonDangerBackgroundPressed: string;
     buttonDangerBackgroundHover: string;
+    buttonDangerBackgroundMedia: string;
     buttonLinkDangerBackgroundInverse: string;
     buttonLinkDangerBackgroundNegative: string;
     buttonLinkDangerBackgroundBrand: string;
@@ -139,6 +150,7 @@ export type Colors = {
     textButtonSecondaryNegativePressed: string;
     textButtonSecondaryBrandPressed: string;
     textButtonSecondaryMediaPressed: string;
+    textButtonDangerMedia: string;
     textLink: string;
     textLinkInverse: string;
     textLinkNegative: string;
@@ -155,6 +167,8 @@ export type Colors = {
     textActivated: string;
     textBrand: string;
     inputBorder: string;
+    popupBorder: string;
+    tooltipBorder: string;
     inputBorderInverse: string;
     inputBorderNegative: string;
     inputBorderBrand: string;

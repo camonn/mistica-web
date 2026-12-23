@@ -1,5 +1,6 @@
 import * as React from 'react';
-import {Box, ButtonPrimary, Circle, IconMobileDeviceRegular, SheetRoot, skinVars, Stack, Text3} from '..';
+import {Box, ButtonPrimary, Circle, SheetRoot, skinVars, Stack, Text3} from '..';
+import IconMobileDeviceRegular from '@telefonica/mistica-icons/icon-mobile-device-regular';
 import RadioListSheet from '../sheet-radio-list';
 import InfoSheet from '../sheet-info';
 import ActionsSheet from '../sheet-actions';
@@ -22,6 +23,7 @@ type SheetArgs = {
 };
 
 type RadioListSheetArgs = SheetArgs & {
+    tagLabel: string;
     selectedId: string;
 };
 
@@ -31,6 +33,7 @@ export const RadioList: StoryComponent<RadioListSheetArgs> = ({
     description,
     multiparagraphDescription,
     selectedId,
+    tagLabel,
 }) => {
     const [open, setOpen] = React.useState(false);
     const [selected, setSelected] = React.useState<string | null>(null);
@@ -86,7 +89,7 @@ export const RadioList: StoryComponent<RadioListSheetArgs> = ({
                         'Lime',
                     ].map((fruit, idx) => ({
                         id: String(idx),
-                        tag: {type: 'promo', text: 'Tag'},
+                        tag: {type: 'promo', text: tagLabel},
                         title: fruit,
                         description: 'Description',
                         asset: (
@@ -103,6 +106,7 @@ export const RadioList: StoryComponent<RadioListSheetArgs> = ({
 
 RadioList.storyName = 'RadioListSheet';
 RadioList.args = {
+    tagLabel: 'Tag',
     title: 'Select a fruit',
     subtitle: 'Subtitle',
     description: 'Description',
@@ -110,6 +114,7 @@ RadioList.args = {
     selectedId: 'none',
 };
 RadioList.argTypes = {
+    tagLabel: {control: {type: 'text'}},
     selectedId: {
         control: {type: 'select'},
         options: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'none'],

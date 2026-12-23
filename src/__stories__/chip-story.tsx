@@ -1,17 +1,9 @@
 import * as React from 'react';
-import {
-    Box,
-    Checkbox,
-    Chip,
-    IconLightningFilled,
-    Inline,
-    RadioButton,
-    RadioGroup,
-    ResponsiveLayout,
-} from '..';
+import {Box, Checkbox, Chip, Inline, RadioButton, RadioGroup, ResponsiveLayout} from '..';
+import IconLightningFilled from '@telefonica/mistica-icons/icon-lightning-filled';
 
 import type {Variant} from '../theme-variant-context';
-import type {DataAttributes} from '../utils/types';
+import type {TrackingEvent, DataAttributes} from '../utils/types';
 
 const badgeOptions = ['0', '2', '14', 'undefined'];
 
@@ -19,6 +11,8 @@ export default {
     title: 'Components/Chip',
     parameters: {fullScreen: true},
     argTypes: {
+        trackEvent: {options: [undefined, true, false], control: {type: 'select'}},
+        trackingEvent: {control: {type: 'object'}},
         variantOutside: {
             options: ['default', 'brand', 'negative', 'alternative'],
             control: {type: 'select'},
@@ -27,6 +21,9 @@ export default {
 };
 
 type Args = {
+    label: string;
+    trackEvent?: boolean;
+    trackingEvent?: TrackingEvent | ReadonlyArray<TrackingEvent>;
     variantOutside: Variant;
     icon: boolean;
     closable: boolean;
@@ -59,6 +56,7 @@ const ChipBackgroundContainer = ({variant, dataAttributes, children}: Props) => 
 );
 
 export const Default: StoryComponent<Args> = ({
+    label,
     variantOutside,
     icon,
     closable,
@@ -66,6 +64,8 @@ export const Default: StoryComponent<Args> = ({
     active: chipActive,
     href: hrefProp,
     small,
+    trackEvent,
+    trackingEvent,
 }) => {
     const props = {
         Icon: icon ? IconLightningFilled : undefined,
@@ -73,6 +73,8 @@ export const Default: StoryComponent<Args> = ({
         href: hrefProp !== 'undefined' ? hrefProp : '',
         active: chipActive,
         small,
+        trackEvent,
+        trackingEvent,
     };
 
     const {href, active, ...rest} = props;
@@ -81,16 +83,17 @@ export const Default: StoryComponent<Args> = ({
         <ChipBackgroundContainer dataAttributes={{testid: 'chip'}} variant={variantOutside}>
             {closable ? (
                 <Chip onClose={() => window.alert('closed')} {...rest}>
-                    Chip
+                    {label}
                 </Chip>
             ) : (
-                <Chip {...props}>Chip</Chip>
+                <Chip {...props}>{label}</Chip>
             )}
         </ChipBackgroundContainer>
     );
 };
 
 export const SingleSelection: StoryComponent<Omit<Args, 'closable'>> = ({
+    label,
     variantOutside,
     badge,
     icon,
@@ -110,7 +113,7 @@ export const SingleSelection: StoryComponent<Omit<Args, 'closable'>> = ({
                         value="1"
                         render={({checked, labelId}) => (
                             <Chip active={checked} id={labelId} {...props}>
-                                Chip 1
+                                {`${label} 1`}
                             </Chip>
                         )}
                     />
@@ -118,7 +121,7 @@ export const SingleSelection: StoryComponent<Omit<Args, 'closable'>> = ({
                         value="2"
                         render={({checked, labelId}) => (
                             <Chip active={checked} id={labelId} {...props}>
-                                Chip 2
+                                {`${label} 2`}
                             </Chip>
                         )}
                     />
@@ -126,7 +129,7 @@ export const SingleSelection: StoryComponent<Omit<Args, 'closable'>> = ({
                         value="3"
                         render={({checked, labelId}) => (
                             <Chip active={checked} id={labelId} {...props}>
-                                Chip 3
+                                {`${label} 3`}
                             </Chip>
                         )}
                     />
@@ -137,6 +140,7 @@ export const SingleSelection: StoryComponent<Omit<Args, 'closable'>> = ({
 };
 
 export const MultipleSelection: StoryComponent<Omit<Args, 'closable'>> = ({
+    label,
     variantOutside,
     badge,
     icon,
@@ -158,7 +162,7 @@ export const MultipleSelection: StoryComponent<Omit<Args, 'closable'>> = ({
                     name="chip-checkbox-1"
                     render={({labelId, checked}) => (
                         <Chip active={checked} id={labelId} {...props}>
-                            Chip 1
+                            {`${label} 1`}
                         </Chip>
                     )}
                 />
@@ -166,7 +170,7 @@ export const MultipleSelection: StoryComponent<Omit<Args, 'closable'>> = ({
                     name="chip-checkbox-2"
                     render={({labelId, checked}) => (
                         <Chip active={checked} id={labelId} {...props}>
-                            Chip 2
+                            {`${label} 2`}
                         </Chip>
                     )}
                 />
@@ -174,7 +178,7 @@ export const MultipleSelection: StoryComponent<Omit<Args, 'closable'>> = ({
                     name="chip-checkbox-3"
                     render={({labelId, checked}) => (
                         <Chip active={checked} id={labelId} {...props}>
-                            Chip 3
+                            {`${label} 3`}
                         </Chip>
                     )}
                 />
@@ -183,27 +187,35 @@ export const MultipleSelection: StoryComponent<Omit<Args, 'closable'>> = ({
     );
 };
 export const NavigableChip: StoryComponent<{
+    label: string;
     variantOutside: Variant;
     icon: boolean;
     badge: string;
     small: boolean;
-}> = ({variantOutside, icon, badge, small}) => {
+    trackEvent?: boolean;
+    trackingEvent?: TrackingEvent | ReadonlyArray<TrackingEvent>;
+}> = ({label, variantOutside, icon, badge, small, trackEvent, trackingEvent}) => {
     const props = {
         Icon: icon ? IconLightningFilled : undefined,
         badge: badge !== 'undefined' ? +badge : undefined,
         href: 'https://example.com',
         active: true,
         small,
+        trackEvent,
+        trackingEvent,
     };
 
     return (
         <ChipBackgroundContainer dataAttributes={{testid: 'navigable-chip'}} variant={variantOutside}>
-            <Chip {...props}>Chip</Chip>
+            <Chip {...props}>{label}</Chip>
         </ChipBackgroundContainer>
     );
 };
 
 const defaultArgs = {
+    label: 'Chip',
+    trackEvent: undefined,
+    trackingEvent: undefined,
     variantOutside: 'default',
     active: false,
     badge: '0',
@@ -214,6 +226,9 @@ const defaultArgs = {
 } as const;
 
 const navigableArgs = {
+    label: 'Chip',
+    trackEvent: undefined,
+    trackingEvent: undefined,
     variantOutside: 'default',
     badge: '0',
     icon: false,
@@ -221,6 +236,7 @@ const navigableArgs = {
 } as const;
 
 const defaultArgTypes = {
+    label: {control: {type: 'text'}},
     badge: {
         options: badgeOptions,
         control: {type: 'select'},
@@ -231,6 +247,7 @@ const defaultArgTypes = {
     },
 };
 const NavigableChipArgTypes = {
+    label: {control: {type: 'text'}},
     badge: {
         options: badgeOptions,
         control: {type: 'select'},

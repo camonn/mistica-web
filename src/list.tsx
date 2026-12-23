@@ -14,7 +14,7 @@ import Box from './box';
 import Stack from './stack';
 import Badge from './badge';
 import {useThemeVariant} from './theme-variant-context';
-import IconChevronRightFilled from './generated/mistica-icons/icon-chevron-right-filled';
+import IconChevronRightFilled from '@telefonica/mistica-icons/icon-chevron-right-filled';
 import Switch from './switch-component';
 import RadioButton, {useRadioContext} from './radio-button';
 import Checkbox from './checkbox';
@@ -29,6 +29,7 @@ import {combineRefs} from './utils/common';
 import {IconButton, ToggleIconButton} from './icon-button';
 import ScreenReaderOnly from './screen-reader-only';
 import {useTheme} from './hooks';
+import {useDefaultTracking} from './utils/analytics';
 
 import type {IconButtonProps, ToggleIconButtonProps} from './icon-button';
 import type {TouchableElement, TouchableProps} from './touchable';
@@ -41,6 +42,7 @@ export const ListContext = React.createContext<ListContextType>({small: false});
 type Right = (({centerY}: {centerY: boolean}) => React.ReactNode) | React.ReactNode;
 
 interface CommonProps {
+    trackEvent?: boolean;
     children?: void; // no children allowed
     headline?: string | React.ReactNode;
     title: string;
@@ -123,10 +125,11 @@ export const Content = ({
     const DetailComponent = small ? Text1 : Text2;
 
     return (
-        <div className={styles.content} id={labelId}>
+        <div className={classNames(styles.content, {[styles.contentSmall]: small})} id={labelId}>
             {asset && (
                 <div
                     className={classNames(styles.assetContainer, {
+                        [styles.assetContainerSmall]: small,
                         [styles.center]: centerY,
                         [styles.disabled]: disabled,
                     })}
@@ -159,7 +162,7 @@ export const Content = ({
                     </div>
                 </div>
             )}
-            <div className={styles.innerContent}>
+            <div className={classNames(styles.innerContent, {[styles.innerContentSmall]: small})}>
                 <div
                     className={classNames(styles.rowBody, {[styles.disabled]: disabled})}
                     style={{justifyContent: centerY ? 'center' : 'flex-start'}}
@@ -454,6 +457,7 @@ const RowContent = React.forwardRef<
     const outsideVariant = useThemeVariant();
     const isOverBrand =
         outsideVariant === 'brand' || outsideVariant === 'media' || outsideVariant === 'negative';
+    const {small} = React.useContext(ListContext);
     const {
         asset,
         headline,
@@ -524,6 +528,7 @@ const RowContent = React.forwardRef<
     const isInteractive = !!props.onPress || !!props.href || !!props.to;
     const ariaLabel = ariaLabelProp ?? (isInteractive ? computedAriaLabel : undefined);
 
+    const getDefaultTrackingEvent = useDefaultTracking();
     const radioContext = useRadioContext();
     const disabled = props.disabled || (props.radioValue !== undefined && radioContext.disabled);
     const hasHoverDefault = !disabled && !isOverBrand;
@@ -542,7 +547,13 @@ const RowContent = React.forwardRef<
 
         onNavigate: props.onNavigate,
         onPress: props.onPress,
-        trackingEvent: props.trackingEvent,
+        trackingEvent:
+            props.trackingEvent ??
+            getDefaultTrackingEvent({
+                componentType: 'row',
+                componentCopy: title,
+                trackEvent: disabled ? false : props.trackEvent,
+            }),
 
         'aria-label': ariaLabel,
         'aria-labelledby': props['aria-labelledby'],
@@ -756,7 +767,11 @@ const RowContent = React.forwardRef<
     if (props.iconButton) {
         return isInteractive
             ? renderRowWithDoubleInteraction(
-                  <div className={styles.dualActionRightIconButton}>
+                  <div
+                      className={classNames(styles.dualActionRightIconButton, {
+                          [styles.dualActionRightIconButtonSmall]: small,
+                      })}
+                  >
                       {props.iconButton.Icon ? (
                           <IconButton {...props.iconButton} disabled={props.disabled} />
                       ) : (

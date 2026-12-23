@@ -16,7 +16,7 @@ import {combineRefs} from './utils/common';
 import {useSetTooltipState, useTooltipState} from './tooltip-context-provider';
 import {isRunningAcceptanceTest} from './utils/platform';
 import {IconButton} from './icon-button';
-import IconCloseRegular from './generated/mistica-icons/icon-close-regular';
+import IconCloseRegular from '@telefonica/mistica-icons/icon-close-regular';
 import * as tokens from './text-tokens';
 
 import type {NonDeprecatedVariant} from './theme-variant-context';
@@ -25,11 +25,11 @@ import type {DataAttributes, TrackingEvent} from './utils/types';
 
 const getBorderStyle = (variant: NonDeprecatedVariant): React.CSSProperties => {
     const borderColor = {
-        default: vars.colors.border,
-        alternative: vars.colors.border,
-        brand: vars.colors.backgroundContainer,
-        negative: vars.colors.backgroundContainer,
-        media: vars.colors.backgroundContainer,
+        default: vars.colors.tooltipBorder,
+        alternative: vars.colors.tooltipBorder,
+        brand: vars.colors.popupBorder,
+        negative: vars.colors.popupBorder,
+        media: vars.colors.popupBorder,
     }[variant];
     return {border: `1px solid ${borderColor}`};
 };
@@ -70,8 +70,11 @@ const getElementDimensionsWithoutPadding = (element: HTMLElement) => {
         parseFloat(getComputedStyle(element, null).paddingTop) +
         parseFloat(getComputedStyle(element, null).paddingBottom);
 
-    const width = element.offsetWidth - horizontalPadding;
-    const height = element.offsetHeight - verticalPadding;
+    // Chromium can return different offsetWidth/offsetHeight values at different subpixel positions.
+    // Use position-independent dimensions to avoid a measurement/positioning feedback loop.
+    const rect = element.getBoundingClientRect();
+    const width = rect.width - horizontalPadding;
+    const height = rect.height - verticalPadding;
     return {width, height};
 };
 
@@ -143,6 +146,19 @@ type BaseTooltipProps = {
     onClose?: () => void;
     closeButtonLabel?: string;
     trackingEvent?: TrackingEvent | ReadonlyArray<TrackingEvent>;
+    trackEvent?: boolean;
+};
+
+/**
+ * Returns undefined when the browser does not support :focus-visible (Safari < 15.4), so the caller can fall back
+ * to the previous behaviour (open only when focus arrives with the Tab key).
+ */
+const isFocusVisible = (element: EventTarget): boolean | undefined => {
+    try {
+        return (element as Element).matches(':focus-visible');
+    } catch {
+        return undefined;
+    }
 };
 
 export const BaseTooltip = ({
@@ -160,6 +176,7 @@ export const BaseTooltip = ({
     closeButtonLabel,
     hasPointerInteractionOnly = false,
     trackingEvent,
+    trackEvent,
 }: BaseTooltipProps): JSX.Element => {
     const {texts, t, borderRadii} = useTheme();
     const arrowOffsetFromBorder = parseFloat(borderRadii.popup);
@@ -219,11 +236,53 @@ export const BaseTooltip = ({
         setIsMouseOverTarget(false);
     }, []);
 
+    const handleBlur = React.useCallback(
+        (event: Pick<FocusEvent, 'relatedTarget'>) => {
+            const nextTarget = event.relatedTarget instanceof Node ? event.relatedTarget : null;
+            if (
+                hasPointerInteractionOnly ||
+                targetRef.current?.contains(nextTarget) ||
+                tooltipRef.current?.contains(nextTarget)
+            ) {
+                return;
+            }
+
+            if (isTouchable) {
+                resetTooltipInteractions();
+            } else {
+                setIsFocused(false);
+            }
+        },
+        [hasPointerInteractionOnly, isTouchable, resetTooltipInteractions]
+    );
+
+    React.useEffect(() => {
+        if (!isTouchable || hasPointerInteractionOnly) {
+            return;
+        }
+
+        const handleNativeBlur = (event: FocusEvent) => {
+            if (
+                event.target instanceof Node &&
+                (targetRef.current?.contains(event.target) || tooltipRef.current?.contains(event.target))
+            ) {
+                handleBlur(event);
+            }
+        };
+
+        document.addEventListener('blur', handleNativeBlur, true);
+        return () => document.removeEventListener('blur', handleNativeBlur, true);
+    }, [isTouchable, hasPointerInteractionOnly, handleBlur]);
+
     React.useEffect(() => {
         if (!isTooltipOpen) {
-            resetTooltipInteractions();
+            // The target may still be hovered or focused when another tooltip takes priority.
+            setIsMouseOverTooltip(false);
+            if (isTouchable || hasPointerInteractionOnly) {
+                setIsMouseOverTarget(false);
+            }
         }
-    }, [isTooltipOpen, resetTooltipInteractions]);
+    }, [isTooltipOpen, isTouchable, hasPointerInteractionOnly]);
 
     React.useEffect(() => {
         if (!tooltip || !isTooltipOpen) {
@@ -382,10 +441,21 @@ export const BaseTooltip = ({
         resetTooltipInteractions,
     ]);
 
+    // Only used as fallback in browsers without :focus-visible support
     const isTabKeyDownRef = React.useRef(false);
+    const isPointerInteractionRef = React.useRef(false);
 
     React.useEffect(() => {
+        const handlePointerDown = (event: PointerEvent) => {
+            isPointerInteractionRef.current = true;
+
+            if (!isTouchable && event.target instanceof Node && targetRef.current?.contains(event.target)) {
+                setIsFocused(false);
+            }
+        };
         const handleKeyDown = (e: KeyboardEvent) => {
+            isPointerInteractionRef.current = false;
+
             switch (e.key) {
                 case ESC:
                     if (!hasPointerInteractionOnly) {
@@ -417,33 +487,41 @@ export const BaseTooltip = ({
             }
         };
 
-        document.addEventListener('keydown', handleKeyDown, false);
+        document.addEventListener('pointerdown', handlePointerDown, true);
+        document.addEventListener('keydown', handleKeyDown, true);
         document.addEventListener('keyup', handleKeyUp, false);
         document.addEventListener('click', handleOnClick, false);
         return () => {
-            document.removeEventListener('keydown', handleKeyDown, false);
+            document.removeEventListener('pointerdown', handlePointerDown, true);
+            document.removeEventListener('keydown', handleKeyDown, true);
             document.removeEventListener('keyup', handleKeyUp, false);
             document.removeEventListener('click', handleOnClick, false);
         };
     }, [isTouchable, resetTooltipInteractions, targetRect, hasPointerInteractionOnly]);
 
+    const isHovered = isMouseOverTarget || isMouseOverTooltip;
+
     React.useEffect(() => {
-        if (!hasControlledValue) {
-            if (isMouseOverTarget || isMouseOverTooltip || isFocused) {
-                openTooltip(tooltipId);
-            } else {
-                closeTooltip(tooltipId);
-            }
+        if (hasControlledValue || !isHovered) {
+            return;
         }
-    }, [
-        isMouseOverTarget,
-        isMouseOverTooltip,
-        isFocused,
-        tooltipId,
-        openTooltip,
-        closeTooltip,
-        hasControlledValue,
-    ]);
+
+        openTooltip(tooltipId, 'hover');
+
+        // Release the source when it stops, the tooltip becomes controlled or it unmounts
+        return () => closeTooltip(tooltipId, 'hover');
+    }, [isHovered, tooltipId, openTooltip, closeTooltip, hasControlledValue]);
+
+    React.useEffect(() => {
+        if (hasControlledValue || !isFocused) {
+            return;
+        }
+
+        openTooltip(tooltipId, 'focus');
+
+        // Release the source when it stops, the tooltip becomes controlled or it unmounts
+        return () => closeTooltip(tooltipId, 'focus');
+    }, [isFocused, tooltipId, openTooltip, closeTooltip, hasControlledValue]);
 
     // by default, center content only if tooltip has minimum possible width
     const hasCenteredContent = centerContent !== undefined ? centerContent : tooltipRect?.width === minSize;
@@ -480,16 +558,17 @@ export const BaseTooltip = ({
                         setIsMouseOverTarget(hasPointerInteractionOnly ? !isMouseOverTarget : true);
                     }
                 }}
-                onFocus={() => {
-                    if (isTabKeyDownRef.current && !hasPointerInteractionOnly) {
+                onFocus={(e) => {
+                    if (
+                        !hasPointerInteractionOnly &&
+                        !isPointerInteractionRef.current &&
+                        (isFocusVisible(e.target) ?? isTabKeyDownRef.current)
+                    ) {
                         setIsFocused(true);
                     }
                 }}
-                onBlur={() => {
-                    if (!isTouchable && !hasPointerInteractionOnly) {
-                        setIsFocused(false);
-                    }
-                }}
+                onBlur={handleBlur}
+                // todo https://github.com/Telefonica/mistica-web/issues/1867 fix the a11y behavior
                 aria-describedby={tooltipId}
             >
                 {target}
@@ -547,6 +626,7 @@ export const BaseTooltip = ({
                                                 : `opacity .1s linear`,
                                     }}
                                     ref={combineRefs(setTooltip, tooltipRef)}
+                                    onBlur={handleBlur}
                                     onMouseEnter={() => {
                                         if (
                                             !isTouchable &&
@@ -592,6 +672,7 @@ export const BaseTooltip = ({
                                                                 onClose();
                                                             }}
                                                             trackingEvent={trackingEvent}
+                                                            trackEvent={trackEvent}
                                                             aria-label={
                                                                 closeButtonLabel ||
                                                                 texts.closeButtonLabel ||

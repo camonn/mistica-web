@@ -22,6 +22,7 @@
     --mistica-vivo-evolution-vivoPepper600: #cc1f59;
     --mistica-vivo-evolution-vivoPepper700: #b71d63;
     --mistica-vivo-evolution-vivoPurple100: #dcc3ea;
+    --mistica-vivo-evolution-vivoPepper800: #8f2052;
     --mistica-vivo-evolution-vivoNeutral975: #0e0c14;
     --mistica-vivo-evolution-vivoNeutral500: #9187a8;
     --mistica-vivo-evolution-vivoPurple300: #b77ddb;
@@ -32,13 +33,12 @@
     --mistica-vivo-evolution-vivoOrange50: #ffefe1;
     --mistica-vivo-evolution-vivoGreen900: #225c3d;
     --mistica-vivo-evolution-vivoOrange900: #972a1d;
-    --mistica-vivo-evolution-vivoPepper800: #8f2052;
     --mistica-vivo-evolution-vivoNeutral950: #16131e;
     --mistica-vivo-evolution-vivoNeutral900: #252233;
     --mistica-vivo-evolution-vivoNeutral800: #2d2a3d;
+    --mistica-vivo-evolution-vivoPepper400: #db628b;
     --mistica-vivo-evolution-vivoGreen700: #7fb029;
     --mistica-vivo-evolution-vivoOrange200: #ffc266;
-    --mistica-vivo-evolution-vivoPepper400: #db628b;
 
     /* Raw palette colors, for use with rgba() */
     --mistica-vivo-evolution-raw-vivoPurple700: 102, 0, 153;
@@ -126,6 +126,16 @@
         var(--mistica-vivo-evolution-raw-vivoPurple900),
         0.5
     );
+    --mistica-color-messageBubbleBackgroundOutgoing: var(--mistica-vivo-evolution-vivoNeutral25);
+    --mistica-color-messageBubbleBackgroundOutgoingBrand: var(--mistica-vivo-evolution-vivoNeutral25);
+    --mistica-color-messageBubbleBackgroundOutgoingAlternative: var(--mistica-vivo-evolution-vivoNeutral25);
+    --mistica-color-messageBubbleBackgroundOutgoingNegative: var(--mistica-vivo-evolution-vivoNeutral25);
+    --mistica-color-messageBubbleBackgroundOutgoingMedia: var(--mistica-vivo-evolution-vivoNeutral25);
+    --mistica-color-messageBubbleBackgroundIncoming: var(--mistica-vivo-evolution-vivoNeutral25);
+    --mistica-color-messageBubbleBackgroundIncomingBrand: var(--mistica-vivo-evolution-vivoNeutral0);
+    --mistica-color-messageBubbleBackgroundIncomingAlternative: var(--mistica-vivo-evolution-vivoNeutral0);
+    --mistica-color-messageBubbleBackgroundIncomingNegative: var(--mistica-vivo-evolution-vivoNeutral0);
+    --mistica-color-messageBubbleBackgroundIncomingMedia: var(--mistica-vivo-evolution-vivoNeutral0);
     --mistica-color-skeletonWave: var(--mistica-vivo-evolution-vivoNeutral100);
     --mistica-color-borderLow: var(--mistica-vivo-evolution-vivoNeutral25);
     --mistica-color-border: var(--mistica-vivo-evolution-vivoNeutral200);
@@ -136,6 +146,7 @@
     --mistica-color-buttonDangerBackground: var(--mistica-vivo-evolution-vivoPepper600);
     --mistica-color-buttonDangerBackgroundPressed: var(--mistica-vivo-evolution-vivoPepper700);
     --mistica-color-buttonDangerBackgroundHover: var(--mistica-vivo-evolution-vivoPepper700);
+    --mistica-color-buttonDangerBackgroundMedia: var(--mistica-vivo-evolution-vivoPepper25);
     --mistica-color-buttonLinkDangerBackgroundInverse: var(--mistica-vivo-evolution-vivoNeutral0);
     --mistica-color-buttonLinkDangerBackgroundNegative: var(--mistica-vivo-evolution-vivoNeutral0);
     --mistica-color-buttonLinkDangerBackgroundBrand: var(--mistica-vivo-evolution-vivoNeutral0);
@@ -260,6 +271,7 @@
     --mistica-color-textButtonSecondaryNegativePressed: var(--mistica-vivo-evolution-vivoNeutral0);
     --mistica-color-textButtonSecondaryBrandPressed: var(--mistica-vivo-evolution-vivoNeutral0);
     --mistica-color-textButtonSecondaryMediaPressed: var(--mistica-vivo-evolution-vivoNeutral0);
+    --mistica-color-textButtonDangerMedia: var(--mistica-vivo-evolution-vivoPepper800);
     --mistica-color-textLink: var(--mistica-vivo-evolution-vivoPurple700);
     --mistica-color-textLinkInverse: var(--mistica-vivo-evolution-vivoNeutral0);
     --mistica-color-textLinkNegative: var(--mistica-vivo-evolution-vivoNeutral0);
@@ -276,6 +288,8 @@
     --mistica-color-textActivated: var(--mistica-vivo-evolution-vivoPurple700);
     --mistica-color-textBrand: var(--mistica-vivo-evolution-vivoPurple700);
     --mistica-color-inputBorder: var(--mistica-vivo-evolution-vivoNeutral500);
+    --mistica-color-popupBorder: rgba(var(--mistica-vivo-evolution-raw-vivoNeutral0), 0);
+    --mistica-color-tooltipBorder: var(--mistica-vivo-evolution-vivoNeutral200);
     --mistica-color-inputBorderInverse: var(--mistica-vivo-evolution-vivoNeutral0);
     --mistica-color-inputBorderNegative: var(--mistica-vivo-evolution-vivoNeutral0);
     --mistica-color-inputBorderBrand: var(--mistica-vivo-evolution-vivoNeutral0);
@@ -520,9 +534,15 @@
     --mistica-font-size-headerPretitle: 0.875rem;
     --mistica-line-height-headerPretitle: 1.25rem;
     --mistica-font-weight-headerPretitle: 400;
+    --mistica-font-size-feedbackScreenTitle: 1.25rem;
+    --mistica-line-height-feedbackScreenTitle: 1.5rem;
+    --mistica-font-weight-feedbackScreenTitle: 500;
+    --mistica-font-size-feedbackScreenDescription: 0.875rem;
+    --mistica-line-height-feedbackScreenDescription: 1.25rem;
+    --mistica-font-weight-feedbackScreenDescription: 400;
     --mistica-font-size-cardPretitleSnap: 0.75rem;
     --mistica-line-height-cardPretitleSnap: 1.25rem;
-    --mistica-font-size-cardTitleSnap: 1rem;
+    --mistica-font-size-cardTitleSnap: 0.875rem;
     --mistica-line-height-cardTitleSnap: 1.25rem;
     --mistica-font-size-cardSubtitleSnap: 0.75rem;
     --mistica-line-height-cardSubtitleSnap: 1.25rem;
@@ -530,7 +550,7 @@
     --mistica-line-height-cardDescriptionSnap: 1.25rem;
     --mistica-font-size-cardPretitleDefault: 0.875rem;
     --mistica-line-height-cardPretitleDefault: 1.25rem;
-    --mistica-font-size-cardTitleDefault: 1.125rem;
+    --mistica-font-size-cardTitleDefault: 1rem;
     --mistica-line-height-cardTitleDefault: 1.5rem;
     --mistica-font-size-cardSubtitleDefault: 0.875rem;
     --mistica-line-height-cardSubtitleDefault: 1.25rem;
@@ -619,6 +639,16 @@
         var(--mistica-vivo-evolution-raw-vivoNeutral0),
         0.05
     );
+    --mistica-color-messageBubbleBackgroundOutgoing: var(--mistica-vivo-evolution-vivoNeutral900);
+    --mistica-color-messageBubbleBackgroundOutgoingBrand: var(--mistica-vivo-evolution-vivoNeutral900);
+    --mistica-color-messageBubbleBackgroundOutgoingAlternative: var(--mistica-vivo-evolution-vivoNeutral900);
+    --mistica-color-messageBubbleBackgroundOutgoingNegative: var(--mistica-vivo-evolution-vivoNeutral900);
+    --mistica-color-messageBubbleBackgroundOutgoingMedia: var(--mistica-vivo-evolution-vivoNeutral900);
+    --mistica-color-messageBubbleBackgroundIncoming: var(--mistica-vivo-evolution-vivoNeutral900);
+    --mistica-color-messageBubbleBackgroundIncomingBrand: var(--mistica-vivo-evolution-vivoNeutral900);
+    --mistica-color-messageBubbleBackgroundIncomingAlternative: var(--mistica-vivo-evolution-vivoNeutral900);
+    --mistica-color-messageBubbleBackgroundIncomingNegative: var(--mistica-vivo-evolution-vivoNeutral900);
+    --mistica-color-messageBubbleBackgroundIncomingMedia: var(--mistica-vivo-evolution-vivoNeutral900);
     --mistica-color-skeletonWave: var(--mistica-vivo-evolution-vivoNeutral600);
     --mistica-color-borderLow: var(--mistica-vivo-evolution-vivoNeutral950);
     --mistica-color-border: var(--mistica-vivo-evolution-vivoNeutral900);
@@ -629,6 +659,7 @@
     --mistica-color-buttonDangerBackground: var(--mistica-vivo-evolution-vivoPepper600);
     --mistica-color-buttonDangerBackgroundPressed: var(--mistica-vivo-evolution-vivoPepper700);
     --mistica-color-buttonDangerBackgroundHover: var(--mistica-vivo-evolution-vivoPepper700);
+    --mistica-color-buttonDangerBackgroundMedia: var(--mistica-vivo-evolution-vivoNeutral900);
     --mistica-color-buttonLinkDangerBackgroundInverse: rgba(
         var(--mistica-vivo-evolution-raw-vivoNeutral0),
         0
@@ -780,6 +811,7 @@
     --mistica-color-textButtonSecondaryNegativePressed: var(--mistica-vivo-evolution-vivoNeutral100);
     --mistica-color-textButtonSecondaryBrandPressed: var(--mistica-vivo-evolution-vivoNeutral100);
     --mistica-color-textButtonSecondaryMediaPressed: var(--mistica-vivo-evolution-vivoNeutral0);
+    --mistica-color-textButtonDangerMedia: var(--mistica-vivo-evolution-vivoPepper400);
     --mistica-color-textLink: var(--mistica-vivo-evolution-vivoPurple300);
     --mistica-color-textLinkInverse: var(--mistica-vivo-evolution-vivoPurple300);
     --mistica-color-textLinkNegative: var(--mistica-vivo-evolution-vivoPurple300);
@@ -796,6 +828,8 @@
     --mistica-color-textActivated: var(--mistica-vivo-evolution-vivoPurple600);
     --mistica-color-textBrand: var(--mistica-vivo-evolution-vivoPurple600);
     --mistica-color-inputBorder: var(--mistica-vivo-evolution-vivoNeutral600);
+    --mistica-color-popupBorder: var(--mistica-vivo-evolution-vivoNeutral600);
+    --mistica-color-tooltipBorder: var(--mistica-vivo-evolution-vivoNeutral600);
     --mistica-color-inputBorderInverse: var(--mistica-vivo-evolution-vivoNeutral600);
     --mistica-color-inputBorderNegative: var(--mistica-vivo-evolution-vivoNeutral600);
     --mistica-color-inputBorderBrand: var(--mistica-vivo-evolution-vivoNeutral600);
@@ -1060,6 +1094,20 @@
             var(--mistica-vivo-evolution-raw-vivoNeutral0),
             0.05
         );
+        --mistica-color-messageBubbleBackgroundOutgoing: var(--mistica-vivo-evolution-vivoNeutral900);
+        --mistica-color-messageBubbleBackgroundOutgoingBrand: var(--mistica-vivo-evolution-vivoNeutral900);
+        --mistica-color-messageBubbleBackgroundOutgoingAlternative: var(
+            --mistica-vivo-evolution-vivoNeutral900
+        );
+        --mistica-color-messageBubbleBackgroundOutgoingNegative: var(--mistica-vivo-evolution-vivoNeutral900);
+        --mistica-color-messageBubbleBackgroundOutgoingMedia: var(--mistica-vivo-evolution-vivoNeutral900);
+        --mistica-color-messageBubbleBackgroundIncoming: var(--mistica-vivo-evolution-vivoNeutral900);
+        --mistica-color-messageBubbleBackgroundIncomingBrand: var(--mistica-vivo-evolution-vivoNeutral900);
+        --mistica-color-messageBubbleBackgroundIncomingAlternative: var(
+            --mistica-vivo-evolution-vivoNeutral900
+        );
+        --mistica-color-messageBubbleBackgroundIncomingNegative: var(--mistica-vivo-evolution-vivoNeutral900);
+        --mistica-color-messageBubbleBackgroundIncomingMedia: var(--mistica-vivo-evolution-vivoNeutral900);
         --mistica-color-skeletonWave: var(--mistica-vivo-evolution-vivoNeutral600);
         --mistica-color-borderLow: var(--mistica-vivo-evolution-vivoNeutral950);
         --mistica-color-border: var(--mistica-vivo-evolution-vivoNeutral900);
@@ -1070,6 +1118,7 @@
         --mistica-color-buttonDangerBackground: var(--mistica-vivo-evolution-vivoPepper600);
         --mistica-color-buttonDangerBackgroundPressed: var(--mistica-vivo-evolution-vivoPepper700);
         --mistica-color-buttonDangerBackgroundHover: var(--mistica-vivo-evolution-vivoPepper700);
+        --mistica-color-buttonDangerBackgroundMedia: var(--mistica-vivo-evolution-vivoNeutral900);
         --mistica-color-buttonLinkDangerBackgroundInverse: rgba(
             var(--mistica-vivo-evolution-raw-vivoNeutral0),
             0
@@ -1236,6 +1285,7 @@
         --mistica-color-textButtonSecondaryNegativePressed: var(--mistica-vivo-evolution-vivoNeutral100);
         --mistica-color-textButtonSecondaryBrandPressed: var(--mistica-vivo-evolution-vivoNeutral100);
         --mistica-color-textButtonSecondaryMediaPressed: var(--mistica-vivo-evolution-vivoNeutral0);
+        --mistica-color-textButtonDangerMedia: var(--mistica-vivo-evolution-vivoPepper400);
         --mistica-color-textLink: var(--mistica-vivo-evolution-vivoPurple300);
         --mistica-color-textLinkInverse: var(--mistica-vivo-evolution-vivoPurple300);
         --mistica-color-textLinkNegative: var(--mistica-vivo-evolution-vivoPurple300);
@@ -1252,6 +1302,8 @@
         --mistica-color-textActivated: var(--mistica-vivo-evolution-vivoPurple600);
         --mistica-color-textBrand: var(--mistica-vivo-evolution-vivoPurple600);
         --mistica-color-inputBorder: var(--mistica-vivo-evolution-vivoNeutral600);
+        --mistica-color-popupBorder: var(--mistica-vivo-evolution-vivoNeutral600);
+        --mistica-color-tooltipBorder: var(--mistica-vivo-evolution-vivoNeutral600);
         --mistica-color-inputBorderInverse: var(--mistica-vivo-evolution-vivoNeutral600);
         --mistica-color-inputBorderNegative: var(--mistica-vivo-evolution-vivoNeutral600);
         --mistica-color-inputBorderBrand: var(--mistica-vivo-evolution-vivoNeutral600);
@@ -1518,6 +1570,20 @@
             var(--mistica-vivo-evolution-raw-vivoPurple900),
             0.5
         );
+        --mistica-color-messageBubbleBackgroundOutgoing: var(--mistica-vivo-evolution-vivoNeutral25);
+        --mistica-color-messageBubbleBackgroundOutgoingBrand: var(--mistica-vivo-evolution-vivoNeutral25);
+        --mistica-color-messageBubbleBackgroundOutgoingAlternative: var(
+            --mistica-vivo-evolution-vivoNeutral25
+        );
+        --mistica-color-messageBubbleBackgroundOutgoingNegative: var(--mistica-vivo-evolution-vivoNeutral25);
+        --mistica-color-messageBubbleBackgroundOutgoingMedia: var(--mistica-vivo-evolution-vivoNeutral25);
+        --mistica-color-messageBubbleBackgroundIncoming: var(--mistica-vivo-evolution-vivoNeutral25);
+        --mistica-color-messageBubbleBackgroundIncomingBrand: var(--mistica-vivo-evolution-vivoNeutral0);
+        --mistica-color-messageBubbleBackgroundIncomingAlternative: var(
+            --mistica-vivo-evolution-vivoNeutral0
+        );
+        --mistica-color-messageBubbleBackgroundIncomingNegative: var(--mistica-vivo-evolution-vivoNeutral0);
+        --mistica-color-messageBubbleBackgroundIncomingMedia: var(--mistica-vivo-evolution-vivoNeutral0);
         --mistica-color-skeletonWave: var(--mistica-vivo-evolution-vivoNeutral100);
         --mistica-color-borderLow: var(--mistica-vivo-evolution-vivoNeutral25);
         --mistica-color-border: var(--mistica-vivo-evolution-vivoNeutral200);
@@ -1528,6 +1594,7 @@
         --mistica-color-buttonDangerBackground: var(--mistica-vivo-evolution-vivoPepper600);
         --mistica-color-buttonDangerBackgroundPressed: var(--mistica-vivo-evolution-vivoPepper700);
         --mistica-color-buttonDangerBackgroundHover: var(--mistica-vivo-evolution-vivoPepper700);
+        --mistica-color-buttonDangerBackgroundMedia: var(--mistica-vivo-evolution-vivoPepper25);
         --mistica-color-buttonLinkDangerBackgroundInverse: var(--mistica-vivo-evolution-vivoNeutral0);
         --mistica-color-buttonLinkDangerBackgroundNegative: var(--mistica-vivo-evolution-vivoNeutral0);
         --mistica-color-buttonLinkDangerBackgroundBrand: var(--mistica-vivo-evolution-vivoNeutral0);
@@ -1661,6 +1728,7 @@
         --mistica-color-textButtonSecondaryNegativePressed: var(--mistica-vivo-evolution-vivoNeutral0);
         --mistica-color-textButtonSecondaryBrandPressed: var(--mistica-vivo-evolution-vivoNeutral0);
         --mistica-color-textButtonSecondaryMediaPressed: var(--mistica-vivo-evolution-vivoNeutral0);
+        --mistica-color-textButtonDangerMedia: var(--mistica-vivo-evolution-vivoPepper800);
         --mistica-color-textLink: var(--mistica-vivo-evolution-vivoPurple700);
         --mistica-color-textLinkInverse: var(--mistica-vivo-evolution-vivoNeutral0);
         --mistica-color-textLinkNegative: var(--mistica-vivo-evolution-vivoNeutral0);
@@ -1677,6 +1745,8 @@
         --mistica-color-textActivated: var(--mistica-vivo-evolution-vivoPurple700);
         --mistica-color-textBrand: var(--mistica-vivo-evolution-vivoPurple700);
         --mistica-color-inputBorder: var(--mistica-vivo-evolution-vivoNeutral500);
+        --mistica-color-popupBorder: rgba(var(--mistica-vivo-evolution-raw-vivoNeutral0), 0);
+        --mistica-color-tooltipBorder: var(--mistica-vivo-evolution-vivoNeutral200);
         --mistica-color-inputBorderInverse: var(--mistica-vivo-evolution-vivoNeutral0);
         --mistica-color-inputBorderNegative: var(--mistica-vivo-evolution-vivoNeutral0);
         --mistica-color-inputBorderBrand: var(--mistica-vivo-evolution-vivoNeutral0);
@@ -1873,10 +1943,8 @@
         --mistica-line-height-cardTitle: 1.75rem;
         --mistica-font-size-drawerTitle: 1.75rem;
         --mistica-line-height-drawerTitle: 2rem;
-
         --mistica-font-size-tabsLabel: 1.125rem;
         --mistica-line-height-tabsLabel: 1.5rem;
-
         --mistica-font-size-title1: 0.875rem;
         --mistica-line-height-title1: 1.25rem;
         --mistica-font-size-title2: 1rem;
@@ -1885,13 +1953,16 @@
         --mistica-line-height-title3: 1.5rem;
         --mistica-font-size-title4: 1.75rem;
         --mistica-line-height-title4: 2rem;
-
         --mistica-font-size-chipLabel: 1rem;
         --mistica-line-height-chipLabel: 1.5rem;
         --mistica-font-size-chipLabelSmall: 1rem;
         --mistica-line-height-chipLabelSmall: 1.5rem;
         --mistica-font-size-headerPretitle: 1rem;
         --mistica-line-height-headerPretitle: 1.5rem;
+        --mistica-font-size-feedbackScreenTitle: 1.75rem;
+        --mistica-line-height-feedbackScreenTitle: 2rem;
+        --mistica-font-size-feedbackScreenDescription: 1rem;
+        --mistica-line-height-feedbackScreenDescription: 1.5rem;
         --mistica-font-size-cardPretitleSnap: 0.875rem;
         --mistica-line-height-cardPretitleSnap: 1.5rem;
         --mistica-font-size-cardTitleSnap: 1.125rem;
@@ -1919,4 +1990,207 @@
         --mistica-font-size-loadingScreenTitle: 1.5rem;
         --mistica-line-height-loadingScreenTitle: 1.75rem;
     }
+}
+
+[data-mistica-skin='vivo-evolution'][data-mistica-density='cozy'],
+[data-mistica-skin='vivo-evolution'] [data-mistica-density='cozy'] {
+    --mistica-font-size-1: 0.75rem;
+    --mistica-line-height-1: 1rem;
+    --mistica-font-size-2: 0.875rem;
+    --mistica-line-height-2: 1.25rem;
+    --mistica-font-size-3: 1rem;
+    --mistica-font-size-4: 1.125rem;
+    --mistica-line-height-4: 1.5rem;
+    --mistica-font-size-5: 1.25rem;
+    --mistica-line-height-5: 1.5rem;
+    --mistica-font-size-6: 1.5rem;
+    --mistica-line-height-6: 2rem;
+    --mistica-font-size-7: 1.75rem;
+    --mistica-line-height-7: 2rem;
+    --mistica-font-size-8: 2rem;
+    --mistica-line-height-8: 2.5rem;
+    --mistica-font-size-9: 2.5rem;
+    --mistica-line-height-9: 3rem;
+    --mistica-font-size-10: 3rem;
+    --mistica-line-height-10: 3.5rem;
+    --mistica-font-size-drawerTitle: 1.25rem;
+    --mistica-line-height-drawerTitle: 1.5rem;
+    --mistica-font-size-title1: 0.75rem;
+    --mistica-line-height-title1: 1rem;
+    --mistica-font-size-title2: 0.875rem;
+    --mistica-line-height-title2: 1.25rem;
+    --mistica-font-size-title3: 1rem;
+    --mistica-font-size-title4: 1.25rem;
+    --mistica-line-height-title4: 1.5rem;
+    --mistica-font-size-chipLabel: 0.875rem;
+    --mistica-line-height-chipLabel: 1.25rem;
+    --mistica-font-size-chipLabelSmall: 0.875rem;
+    --mistica-line-height-chipLabelSmall: 1.25rem;
+    --mistica-font-size-headerPretitle: 0.875rem;
+    --mistica-line-height-headerPretitle: 1.25rem;
+    --mistica-font-size-feedbackScreenTitle: 1.25rem;
+    --mistica-line-height-feedbackScreenTitle: 1.5rem;
+    --mistica-font-size-feedbackScreenDescription: 0.875rem;
+    --mistica-line-height-feedbackScreenDescription: 1.25rem;
+    --mistica-font-size-cardPretitleSnap: 0.75rem;
+    --mistica-line-height-cardPretitleSnap: 1.25rem;
+    --mistica-font-size-cardTitleSnap: 0.875rem;
+    --mistica-line-height-cardTitleSnap: 1.25rem;
+    --mistica-font-size-cardSubtitleSnap: 0.75rem;
+    --mistica-line-height-cardSubtitleSnap: 1.25rem;
+    --mistica-font-size-cardDescriptionSnap: 0.75rem;
+    --mistica-line-height-cardDescriptionSnap: 1.25rem;
+    --mistica-font-size-cardPretitleDefault: 0.875rem;
+    --mistica-line-height-cardPretitleDefault: 1.25rem;
+    --mistica-font-size-cardTitleDefault: 1rem;
+    --mistica-line-height-cardTitleDefault: 1.5rem;
+    --mistica-font-size-cardSubtitleDefault: 0.875rem;
+    --mistica-line-height-cardSubtitleDefault: 1.25rem;
+    --mistica-font-size-cardDescriptionDefault: 0.875rem;
+    --mistica-line-height-cardDescriptionDefault: 1.25rem;
+    --mistica-font-size-inputLabel: 0.75rem;
+    --mistica-line-height-inputLabel: 1rem;
+    --mistica-font-size-inputValue: 1rem;
+    --mistica-font-size-inputHelperText: 0.75rem;
+    --mistica-line-height-inputHelperText: 1rem;
+    --mistica-font-size-stepperStepLabel: 0.875rem;
+    --mistica-line-height-stepperStepLabel: 1.25rem;
+    --mistica-font-size-loadingScreenTitle: 1.125rem;
+    --mistica-line-height-loadingScreenTitle: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+    [data-mistica-skin='vivo-evolution'][data-mistica-density='cozy'],
+    [data-mistica-skin='vivo-evolution'] [data-mistica-density='cozy'] {
+        --mistica-font-size-1: 0.875rem;
+        --mistica-line-height-1: 1.25rem;
+        --mistica-font-size-2: 1rem;
+        --mistica-line-height-2: 1.5rem;
+        --mistica-font-size-3: 1.125rem;
+        --mistica-font-size-4: 1.5rem;
+        --mistica-line-height-4: 1.75rem;
+        --mistica-font-size-5: 1.75rem;
+        --mistica-line-height-5: 2rem;
+        --mistica-font-size-6: 2rem;
+        --mistica-line-height-6: 2.5rem;
+        --mistica-font-size-7: 2.5rem;
+        --mistica-line-height-7: 3rem;
+        --mistica-font-size-8: 3rem;
+        --mistica-line-height-8: 3.5rem;
+        --mistica-font-size-9: 3.5rem;
+        --mistica-line-height-9: 4rem;
+        --mistica-font-size-10: 4rem;
+        --mistica-line-height-10: 4.5rem;
+        --mistica-font-size-drawerTitle: 1.75rem;
+        --mistica-line-height-drawerTitle: 2rem;
+        --mistica-font-size-title1: 0.875rem;
+        --mistica-line-height-title1: 1.25rem;
+        --mistica-font-size-title2: 1rem;
+        --mistica-line-height-title2: 1.5rem;
+        --mistica-font-size-title3: 1.125rem;
+        --mistica-font-size-title4: 1.75rem;
+        --mistica-line-height-title4: 2rem;
+        --mistica-font-size-chipLabel: 1rem;
+        --mistica-line-height-chipLabel: 1.5rem;
+        --mistica-font-size-chipLabelSmall: 1rem;
+        --mistica-line-height-chipLabelSmall: 1.5rem;
+        --mistica-font-size-headerPretitle: 1rem;
+        --mistica-line-height-headerPretitle: 1.5rem;
+        --mistica-font-size-feedbackScreenTitle: 1.75rem;
+        --mistica-line-height-feedbackScreenTitle: 2rem;
+        --mistica-font-size-feedbackScreenDescription: 1rem;
+        --mistica-line-height-feedbackScreenDescription: 1.5rem;
+        --mistica-font-size-cardPretitleSnap: 0.875rem;
+        --mistica-line-height-cardPretitleSnap: 1.5rem;
+        --mistica-font-size-cardTitleSnap: 1.125rem;
+        --mistica-line-height-cardTitleSnap: 1.5rem;
+        --mistica-font-size-cardSubtitleSnap: 0.875rem;
+        --mistica-line-height-cardSubtitleSnap: 1.5rem;
+        --mistica-font-size-cardDescriptionSnap: 0.875rem;
+        --mistica-line-height-cardDescriptionSnap: 1.5rem;
+        --mistica-font-size-cardPretitleDefault: 1rem;
+        --mistica-line-height-cardPretitleDefault: 1.5rem;
+        --mistica-font-size-cardTitleDefault: 1.5rem;
+        --mistica-line-height-cardTitleDefault: 1.75rem;
+        --mistica-font-size-cardSubtitleDefault: 1rem;
+        --mistica-line-height-cardSubtitleDefault: 1.5rem;
+        --mistica-font-size-cardDescriptionDefault: 1rem;
+        --mistica-line-height-cardDescriptionDefault: 1.5rem;
+        --mistica-font-size-inputLabel: 0.875rem;
+        --mistica-line-height-inputLabel: 1.25rem;
+        --mistica-font-size-inputValue: 1.125rem;
+        --mistica-font-size-inputHelperText: 0.875rem;
+        --mistica-line-height-inputHelperText: 1.25rem;
+        --mistica-font-size-stepperStepLabel: 1rem;
+        --mistica-line-height-stepperStepLabel: 1.5rem;
+        --mistica-font-size-loadingScreenTitle: 1.5rem;
+        --mistica-line-height-loadingScreenTitle: 1.75rem;
+    }
+}
+
+[data-mistica-skin='vivo-evolution'][data-mistica-density='compact'],
+[data-mistica-skin='vivo-evolution'] [data-mistica-density='compact'] {
+    --mistica-font-size-1: 0.75rem;
+    --mistica-line-height-1: 1rem;
+    --mistica-font-size-2: 0.875rem;
+    --mistica-line-height-2: 1.25rem;
+    --mistica-font-size-3: 1rem;
+    --mistica-font-size-4: 1.125rem;
+    --mistica-line-height-4: 1.5rem;
+    --mistica-font-size-5: 1.25rem;
+    --mistica-line-height-5: 1.5rem;
+    --mistica-font-size-6: 1.5rem;
+    --mistica-line-height-6: 2rem;
+    --mistica-font-size-7: 1.75rem;
+    --mistica-line-height-7: 2rem;
+    --mistica-font-size-8: 2rem;
+    --mistica-line-height-8: 2.5rem;
+    --mistica-font-size-9: 2.5rem;
+    --mistica-line-height-9: 3rem;
+    --mistica-font-size-10: 3rem;
+    --mistica-line-height-10: 3.5rem;
+    --mistica-font-size-drawerTitle: 1.25rem;
+    --mistica-line-height-drawerTitle: 1.5rem;
+    --mistica-font-size-title1: 0.75rem;
+    --mistica-line-height-title1: 1rem;
+    --mistica-font-size-title2: 0.875rem;
+    --mistica-line-height-title2: 1.25rem;
+    --mistica-font-size-title3: 1rem;
+    --mistica-font-size-title4: 1.25rem;
+    --mistica-line-height-title4: 1.5rem;
+    --mistica-font-size-chipLabel: 0.875rem;
+    --mistica-line-height-chipLabel: 1.25rem;
+    --mistica-font-size-chipLabelSmall: 0.875rem;
+    --mistica-line-height-chipLabelSmall: 1.25rem;
+    --mistica-font-size-headerPretitle: 0.875rem;
+    --mistica-line-height-headerPretitle: 1.25rem;
+    --mistica-font-size-feedbackScreenTitle: 1.25rem;
+    --mistica-line-height-feedbackScreenTitle: 1.5rem;
+    --mistica-font-size-feedbackScreenDescription: 0.875rem;
+    --mistica-line-height-feedbackScreenDescription: 1.25rem;
+    --mistica-font-size-cardPretitleSnap: 0.75rem;
+    --mistica-line-height-cardPretitleSnap: 1.25rem;
+    --mistica-font-size-cardTitleSnap: 0.875rem;
+    --mistica-line-height-cardTitleSnap: 1.25rem;
+    --mistica-font-size-cardSubtitleSnap: 0.75rem;
+    --mistica-line-height-cardSubtitleSnap: 1.25rem;
+    --mistica-font-size-cardDescriptionSnap: 0.75rem;
+    --mistica-line-height-cardDescriptionSnap: 1.25rem;
+    --mistica-font-size-cardPretitleDefault: 0.875rem;
+    --mistica-line-height-cardPretitleDefault: 1.25rem;
+    --mistica-font-size-cardTitleDefault: 1rem;
+    --mistica-line-height-cardTitleDefault: 1.5rem;
+    --mistica-font-size-cardSubtitleDefault: 0.875rem;
+    --mistica-line-height-cardSubtitleDefault: 1.25rem;
+    --mistica-font-size-cardDescriptionDefault: 0.875rem;
+    --mistica-line-height-cardDescriptionDefault: 1.25rem;
+    --mistica-font-size-inputLabel: 0.75rem;
+    --mistica-line-height-inputLabel: 1rem;
+    --mistica-font-size-inputValue: 1rem;
+    --mistica-font-size-inputHelperText: 0.75rem;
+    --mistica-line-height-inputHelperText: 1rem;
+    --mistica-font-size-stepperStepLabel: 0.875rem;
+    --mistica-line-height-stepperStepLabel: 1.25rem;
+    --mistica-font-size-loadingScreenTitle: 1.125rem;
+    --mistica-line-height-loadingScreenTitle: 1.5rem;
 }

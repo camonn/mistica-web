@@ -1,5 +1,6 @@
 import * as React from 'react';
-import {Tooltip, Placeholder, ResponsiveLayout, IconShopRegular, Touchable} from '..';
+import {Tooltip, Placeholder, ResponsiveLayout, Touchable} from '..';
+import IconShopRegular from '@telefonica/mistica-icons/icon-shop-regular';
 
 import type {Variant} from '../theme-variant-context';
 
@@ -137,3 +138,30 @@ Default.args = {
     delay: false,
     variantOutside: 'default',
 };
+
+export const MultipleTargets: StoryComponent = () => (
+    <ResponsiveLayout>
+        <div style={{display: 'flex', gap: 200, padding: 100}}>
+            <Tooltip
+                target={<button>Target A</button>}
+                description="Description A"
+                position="bottom"
+                delay={false}
+            />
+            <Tooltip
+                target={<button>Target B</button>}
+                description="Description B"
+                position="bottom"
+                delay={false}
+            />
+            <Tooltip
+                target={<input aria-label="Text target" />}
+                description="Text description"
+                position="bottom"
+                delay={false}
+            />
+        </div>
+    </ResponsiveLayout>
+);
+
+MultipleTargets.storyName = 'Tooltip with multiple targets';

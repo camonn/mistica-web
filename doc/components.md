@@ -511,12 +511,20 @@ dialog({
 
 ### Snackbar
 
+Use `position` on `<Snackbar>` or in `openSnackbar` to place a desktop web snackbar at `bottom-center`,
+`bottom-left`, `bottom-right`, `top-center`, `top-left`, or `top-right`. Set `defaultSnackbarPosition` in the
+`ThemeContextProvider` theme to choose a default for the application. An explicit `position` takes precedence
+over that setting, and the library default is `bottom-center`. On desktop, the snackbar sits 40 px from each
+edge it is anchored to. On mobile and tablet, it always spans the available width at the bottom with 8 px side
+margins.
+
 ```tsx
 const {openSnackbar} = useSnackbar();
 
 openSnackbar({
   message: 'Item saved',
   type: 'INFORMATIVE',
+  position: 'top-right',
   buttonText: 'Undo',
   withDismiss: true,
 });
@@ -607,6 +615,66 @@ Types: `'promo'`, `'info'`, `'active'`, `'inactive'`, `'success'`, `'warning'`, 
   }
   onClose={() => {}}
 />
+```
+
+### Message
+
+Use `Message` for incoming and outgoing messages in a conversation:
+
+```tsx
+<Stack space={16}>
+  <Message
+    type="incoming"
+    asset={<Avatar size={40} initials="JD" />}
+    senderName="John"
+    contentText="Can we confirm the visit?"
+    timestamp="16:45"
+  />
+  <Message type="outgoing" contentText="Yes, see you tomorrow." timestamp="16:46" />
+</Stack>
+```
+
+Common props:
+
+- `type` -- required; `'incoming'` or `'outgoing'`
+- `contentText` -- message text; use `contentSlot` for custom content
+- `senderName` / `timestamp` -- sender name and time; `senderNameLabel` / `timestampLabel` provide accessible labels
+- `asset` -- optional asset, such as a 40px `Avatar`; interactive assets require both `onAssetPress` and `assetLabel`
+- `position` -- `'standalone'` (default), `'first'`, `'middle'`, or `'last'` to shape grouped message bubbles
+- `boxed` -- defaults to `true`; set to `false` to remove the bubble background
+- `maxWidth` -- maximum width including the asset and side actions; defaults to `'80%'`
+- `footerSlot` / `sideSlot` -- custom content below or beside the message content
+- `actions` -- up to two icon button actions, each with an `Icon`, an accessible label and an interaction handler
+- `actionsPosition` -- `'footer'` (default) or `'side'`
+- `error` / `errorMessage` -- set `error` and provide `errorMessage` to show delivery failure feedback
+- `onPress` -- message interaction handler, for example to retry sending a failed message
+
+Keep grouped messages together with a smaller gap:
+
+```tsx
+<Stack space={4}>
+  <Message type="incoming" contentText="Hello!" position="first" senderName="John" />
+  <Message type="incoming" contentText="Are you available tomorrow?" position="middle" />
+  <Message type="incoming" contentText="Let me know." position="last" timestamp="16:45" />
+</Stack>
+```
+
+Handle delivery errors with application state:
+
+```tsx
+const [sent, setSent] = React.useState(false);
+
+sent ? (
+  <Message type="outgoing" contentText="Tomorrow works for me." timestamp="16:46" />
+) : (
+  <Message
+    type="outgoing"
+    contentText="Tomorrow works for me."
+    error
+    errorMessage="Not sent. Press to retry."
+    onPress={() => setSent(true)}
+  />
+);
 ```
 
 ### Hero
@@ -721,6 +789,12 @@ Types: `'promo'`, `'info'`, `'active'`, `'inactive'`, `'success'`, `'warning'`, 
 />
 ```
 
+Tags inside horizontally scrollable tables reserve column width without arbitrary letter breaks. Long labels
+can wrap between words or use language-aware automatic hyphenation. This can increase horizontal scrolling
+instead of splitting a word such as “Common” across lines. Column headings also allow language-aware automatic
+hyphenation, accepting taller headers to reduce horizontal scrolling. When mobile tables use collapsed rows,
+Tags keep their normal wrapping behavior so that each card stays within the viewport.
+
 ### Grid / GridItem
 
 For CSS Grid layouts (different from `GridLayout`):
@@ -779,13 +853,19 @@ const [isOpen, setIsOpen] = React.useState(false);
 
 ## Icons
 
+The icons live in a separate package, [@telefonica/mistica-icons](../packages/mistica-icons/README.md). Each
+icon has its own module, and there is no barrel, so an application loads the icons that it uses and nothing
+more.
+
 Mistica ships ~2000 icons following the pattern `Icon{Name}{Variant}`:
 
 - Variants: `Regular`, `Filled`, `Light`
+- Module path: the name of the component in kebab case, for example `icon-search-regular`
 - All accept `size` (number) and `color` (string) props
 
 ```tsx
-import {IconSearchRegular, IconHeartFilled, IconInfoLight} from '@telefonica/mistica';
+import IconSearchRegular from '@telefonica/mistica-icons/icon-search-regular';
+import IconHeartFilled from '@telefonica/mistica-icons/icon-heart-filled';
 
 <IconSearchRegular size={24} color={skinVars.colors.neutralHigh} />
 <IconHeartFilled size={24} color={skinVars.colors.error} />
