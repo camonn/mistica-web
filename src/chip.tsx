@@ -149,7 +149,6 @@ const Chip = (props: ChipProps): JSX.Element => {
     const renderContent = (dataAttributes?: DataAttributes) => (
         <div
             className={classnames(
-                isTouchable ? styles.minimumInteractiveArea : undefined,
                 styles.chipVariants[
                     active
                         ? isTouchable
@@ -202,7 +201,11 @@ const Chip = (props: ChipProps): JSX.Element => {
                         trackEvent: props.trackEvent,
                     })
                 }
-                className={classnames(styles.chipWrapper, styles.button)}
+                className={classnames(
+                    styles.chipWrapper,
+                    props.small ? styles.button.small : styles.button.default
+                )}
+                resetMargin={false}
                 dataAttributes={chipDataAttributes}
             >
                 {renderContent()}

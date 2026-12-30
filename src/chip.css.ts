@@ -1,4 +1,4 @@
-import {createVar, style, styleVariants} from '@vanilla-extract/css';
+import {style, styleVariants} from '@vanilla-extract/css';
 import * as mq from './media-queries.css';
 import {vars} from './skins/skin-contract.css';
 import {sprinkles} from './sprinkles.css';
@@ -17,40 +17,6 @@ export const wrappedContent = sprinkles({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-});
-
-const minButtonArea = {
-    pointer: '48px',
-    touchable: '48px',
-};
-
-const interactiveAreaSize = createVar();
-
-export const minimumInteractiveArea = style({
-    vars: {
-        [interactiveAreaSize]: minButtonArea.pointer,
-    },
-    '@media': {
-        [mq.touchableOnly]: {
-            vars: {
-                [interactiveAreaSize]: minButtonArea.touchable,
-            },
-        },
-    },
-
-    position: 'relative',
-    '::after': {
-        content: '',
-        position: 'absolute',
-        /**
-         * min() is not supported in old browsers (https://caniuse.com/css-math-functions).
-         * We don't force the minimum touchable area in that case.
-         */
-        top: [0, `min(0px, calc((100% - ${interactiveAreaSize}) / 2))`],
-        bottom: [0, `min(0px, calc((100% - ${interactiveAreaSize}) / 2))`],
-        left: [0, `min(0px, calc((100% - ${interactiveAreaSize}) / 2))`],
-        right: [0, `min(0px, calc((100% - ${interactiveAreaSize}) / 2))`],
-    },
 });
 
 const containerBase = style([
@@ -134,10 +100,14 @@ export const interactive = style({
     cursor: 'pointer',
 });
 
-export const button = style({
+const buttonBase = style({
     border: 'none',
     background: 'transparent',
-    padding: 0,
+});
+
+export const button = styleVariants({
+    default: [buttonBase, {padding: '4px 0', margin: '-4px 0'}],
+    small: [buttonBase, {padding: '8px 0', margin: '-8px 0'}],
 });
 
 export const interactiveChipOverlay = style([
@@ -153,17 +123,17 @@ export const interactiveChipOverlay = style([
         transition: 'background-color 0.1s ease-in-out',
         borderRadius: vars.borderRadii.chip,
         selectors: {
-            [`${interactive}:active &`]: {
+            [`${interactive}:active &, ${buttonBase}:active &`]: {
                 backgroundColor: vars.colors.backgroundContainerPressed,
             },
         },
         '@media': {
             [mq.supportsHover]: {
                 selectors: {
-                    [`${interactive}:hover &`]: {
+                    [`${interactive}:hover &, ${buttonBase}:hover &`]: {
                         backgroundColor: vars.colors.backgroundContainerHover,
                     },
-                    [`${interactive}:active &`]: {
+                    [`${interactive}:active &, ${buttonBase}:active &`]: {
                         backgroundColor: vars.colors.backgroundContainerPressed,
                     },
                 },
